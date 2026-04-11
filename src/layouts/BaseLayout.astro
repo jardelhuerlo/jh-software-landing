@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description, canonical } = Astro.props;
-const siteUrl = 'https://jhsoftware.dev';
+const siteUrl = 'https://jh-software-landing.vercel.app';
 const canonicalUrl = canonical ?? siteUrl;
 
 // JSON-LD Structured Data
@@ -55,7 +55,7 @@ const jsonLd = {
       "name": "BarberShop Pro",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Sistema de citas para barberías con integración de WhatsApp",
+      "description": "Sistema de citas para barberías con gestión de barberos y recordatorios automáticos",
       "url": `${siteUrl}/#barbershop`
     },
     {
@@ -105,25 +105,31 @@ const jsonLd = {
     
     <!-- SEO Primary -->
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content="desarrollo de software a medida, productos SaaS, aplicaciones web, aplicaciones móviles, Ecuador, Jardel Huerlo, JH Software, automatización, APIs" />
+    <meta name="description" content={`${description} Desarrollo personalizado para Ecuador. ¡Solicita tu cotización gratis hoy!`} />
+    <meta name="keywords" content="desarrollo de software a medida, productos SaaS, aplicaciones web, aplicaciones móviles, Ecuador, Jardel Huerlo, JH Software, automatización, APIs, React, Node.js" />
     <meta name="author" content="Jardel Huerlo - JH Software" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href={canonicalUrl} />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={`${description} Desarrollo personalizado para Ecuador. ¡Solicita tu cotización gratis hoy!`} />
+    <meta property="og:image" content={`${siteUrl}/og-image.svg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JH Software - Desarrollo de Software a Medida y Productos SaaS" />
     <meta property="og:site_name" content="JH Software" />
     <meta property="og:locale" content="es_EC" />
-    
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={`${description} Desarrollo personalizado para Ecuador. ¡Solicita tu cotización gratis hoy!`} />
+    <meta name="twitter:image" content={`${siteUrl}/og-image.svg`} />
+    <meta name="twitter:image:alt" content="JH Software - Desarrollo de Software a Medida y Productos SaaS" />
     
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
