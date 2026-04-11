@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Products from '../components/Products.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'JH Software | Desarrollo de Software a Medida & Productos SaaS';
+const description = 'Soluciones tecnológicas para escalar tu negocio. Apps web, móviles y sistemas empresariales con IA. AquaSmart, BarberShop Pro y ContaEC.';
+---
+
+<BaseLayout title={title} description={description}>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-bg-dark focus:rounded-lg">
+    Saltar al contenido principal
+  </a>
+  
+  <Navbar />
+  
+  <main id="main-content">
+    <Hero />
+    <Products />
+    <Services />
+    <About />
+    <Contact />
+  </main>
+  
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 glass">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="#hero" class="text-xl md:text-2xl font-bold">
+        <span class="text-white">JH</span> <span class="text-primary">Software</span>
+      </a>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#productos" class="text-gray-300 hover:text-primary transition-colors duration-200">Productos</a>
+        <a href="#servicios" class="text-gray-300 hover:text-primary transition-colors duration-200">Servicios</a>
+        <a href="#sobre-mi" class="text-gray-300 hover:text-primary transition-colors duration-200">Sobre Mí</a>
+        <a href="#contacto" class="px-5 py-2.5 bg-primary text-bg-dark font-semibold rounded-lg hover:bg-primary-dark transition-all duration-200 hover:glow">
+          Contacto
+        </a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button 
+        id="menu-btn" 
+        class="md:hidden text-white p-2"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-bg-card/95 backdrop-blur-lg border-t border-border-subtle">
+    <div class="px-4 py-4 space-y-3">
+      <a href="#productos" class="block text-gray-300 hover:text-primary transition-colors py-2">Productos</a>
+      <a href="#servicios" class="block text-gray-300 hover:text-primary transition-colors py-2">Servicios</a>
+      <a href="#sobre-mi" class="block text-gray-300 hover:text-primary transition-colors py-2">Sobre Mí</a>
+      <a href="#contacto" class="block px-5 py-3 bg-primary text-bg-dark font-semibold rounded-lg text-center hover:bg-primary-dark transition-all">
+        Contacto
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIconOpen = document.getElementById('menu-icon-open');
+  const menuIconClose = document.getElementById('menu-icon-close');
+  
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuIconOpen?.classList.toggle('hidden');
+    menuIconClose?.classList.toggle('hidden');
+  });
+  
+  // Close menu on link click
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+      menuIconOpen?.classList.remove('hidden');
+      menuIconClose?.classList.add('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

@@ -1,0 +1,138 @@
+---
+import { Font } from 'astro:assets';
+import { Inter } from '@fontsource/inter';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const siteUrl = 'https://jhsoftware.dev';
+const canonicalUrl = canonical ?? siteUrl;
+
+// JSON-LD Structured Data
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      "name": "JH Software",
+      "url": siteUrl,
+      "description": "Desarrollo de software a medida y productos SaaS",
+      "founder": {
+        "@type": "Person",
+        "name": "Jardel Huerlo",
+        "jobTitle": "Full Stack Developer",
+        "url": siteUrl
+      },
+      "sameAs": [
+        "https://github.com/jardelhuerlo"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      "name": "JH Software",
+      "url": siteUrl,
+      "publisher": {
+        "@id": `${siteUrl}/#organization`
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "AquaSmart",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "iOS, Android",
+      "description": "App de gestión de acuarios con inteligencia artificial",
+      "url": `${siteUrl}/#aquasmart`
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BarberShop Pro",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Sistema de citas para barberías con integración de WhatsApp",
+      "url": `${siteUrl}/#barbershop`
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ContaEC",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Sistema contable para Ecuador con facturación electrónica SRI",
+      "url": `${siteUrl}/#contaec`
+    },
+    {
+      "@type": "Service",
+      "serviceType": "Desarrollo de software a medida",
+      "provider": {
+        "@id": `${siteUrl}/#organization`
+      },
+      "areaServed": "Ecuador",
+      "description": "Desarrollo de aplicaciones web y móviles personalizadas"
+    },
+    {
+      "@type": "Service",
+      "serviceType": "Consultoría técnica de software",
+      "provider": {
+        "@id": `${siteUrl}/#organization`
+      },
+      "areaServed": "Ecuador",
+      "description": "Asesoría técnica para proyectos de software"
+    },
+    {
+      "@type": "ContactPoint",
+      "@id": `${siteUrl}/#contactpoint`,
+      "contactType": "customer service",
+      "email": "contacto@jhsoftware.dev",
+      "availableLanguage": ["Spanish", "English"]
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- SEO Primary -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="desarrollo de software a medida, productos SaaS, aplicaciones web, aplicaciones móviles, Ecuador, Jardel Huerlo, JH Software, automatización, APIs" />
+    <meta name="author" content="Jardel Huerlo - JH Software" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href={canonicalUrl} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="JH Software" />
+    <meta property="og:locale" content="es_EC" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#0a0a0a] text-white antialiased">
+    <slot />
+  </body>
+</html>
