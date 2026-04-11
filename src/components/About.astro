@@ -2,37 +2,64 @@
 ---
 
 <section id="sobre-mi" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-5xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      
-      <!-- Left: Content -->
-      <div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-          Sobre <span class="gradient-text">Mí</span>
-        </h2>
-        
-        <div class="space-y-4 text-gray-400 leading-relaxed">
-          <p>
-            Soy <span class="text-white font-medium">Jardel Huerlo</span>, desarrollador Full Stack apasionado por crear 
-            soluciones de software que resuelven problemas reales.
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Header -->
+    <div class="text-center mb-12 md:mb-16 reveal">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">
+        Sobre <span class="gradient-text">Mí</span>
+      </h2>
+    </div>
+    
+    <!-- Main grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+
+      <!-- Left: Bio + Education -->
+      <div class="space-y-10">
+
+        <!-- Bio -->
+        <div class="reveal-left">
+          <h3 class="text-xl font-bold text-white mb-4">Jardel Huerlo Quintero</h3>
+          <p class="text-gray-400 leading-relaxed mb-4">
+            Desarrollador de Software Full Stack con experiencia en el desarrollo de aplicaciones web y móviles
+            utilizando <span class="text-primary">React</span>, <span class="text-primary">React Native</span>,
+            <span class="text-primary">PHP</span> y <span class="text-primary">Express.js</span>.
           </p>
-          <p>
-            Mi visión es construir productos SaaS accesibles que permitan a pequeñas y medianas empresas 
+          <p class="text-gray-400 leading-relaxed mb-4">
+            He participado en proyectos de digitalización y automatización de procesos, logrando incrementos
+            de eficiencia operativa de hasta un <span class="text-primary font-medium">70%</span>.
+            Cuento con experiencia en integración de servicios backend, arquitectura basada en componentes
+            y metodologías ágiles.
+          </p>
+          <p class="text-gray-400 leading-relaxed">
+            Mi visión es construir productos SaaS accesibles que permitan a pequeñas y medianas empresas
             competir con herramientas tecnológicas de primer nivel.
           </p>
-          <p>
-            Con experiencia en el ecosistema JavaScript moderno, desarrollo aplicaciones completas desde 
-            la base de datos hasta la interfaz de usuario, priorizando siempre la experiencia del usuario 
-            y el rendimiento.
-          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="reveal-left stagger-2">
+          <h3 class="text-xl font-bold text-white mb-4">Educación</h3>
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-bg-card border border-border-subtle">
+            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-white font-semibold">Ing. Tecnologías de la Información</h4>
+              <p class="text-gray-400 text-sm">Universidad Técnica Luis Vargas Torres · 2019 - 2025</p>
+            </div>
+          </div>
         </div>
       </div>
-      
-      <!-- Right: Tech Stack -->
-      <div>
-        <h3 class="text-xl font-bold text-white mb-6">Tech Stack</h3>
+
+      <!-- Right: Skills -->
+      <div class="reveal-right">
+        <h3 class="text-xl font-bold text-white mb-6">Habilidades</h3>
         
-        <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-4">
           <!-- Frontend -->
           <div class="p-4 rounded-xl bg-bg-card border border-border-subtle">
             <div class="flex items-center gap-3 mb-3">
@@ -45,9 +72,12 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">React</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">React Native</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">TypeScript</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">JavaScript</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Tailwind</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Astro</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">HTML/CSS</span>
             </div>
           </div>
           
@@ -63,9 +93,10 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Node.js</span>
-              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Express</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Express.js</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">PHP</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Java</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Prisma</span>
-              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Python</span>
             </div>
           </div>
           
@@ -77,11 +108,13 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                 </svg>
               </div>
-              <span class="text-white font-medium">Base de Datos</span>
+              <span class="text-white font-medium">Bases de Datos</span>
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">PostgreSQL</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">MySQL</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">SQLite</span>
+              <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Supabase</span>
             </div>
           </div>
           
@@ -100,6 +133,21 @@
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Railway</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Git</span>
               <span class="px-2 py-1 text-xs rounded bg-white/5 text-gray-300">Docker</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Languages -->
+        <div class="mt-6 reveal-right stagger-2">
+          <h3 class="text-xl font-bold text-white mb-4">Idiomas</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-bg-card border border-border-subtle">
+              <span class="text-white text-sm">Español</span>
+              <span class="text-primary text-xs font-medium">Nativo</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-bg-card border border-border-subtle">
+              <span class="text-white text-sm">Inglés</span>
+              <span class="text-yellow-400 text-xs font-medium">Intermedio</span>
             </div>
           </div>
         </div>

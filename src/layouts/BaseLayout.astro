@@ -135,5 +135,24 @@ const jsonLd = {
   </head>
   <body class="bg-[#0a0a0a] text-white antialiased">
     <slot />
+    
+    <!-- Scroll-triggered animations -->
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        );
+        
+        const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        elements.forEach((el) => observer.observe(el));
+      });
+    </script>
   </body>
 </html>
