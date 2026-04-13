@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import { Inter } from '@fontsource/inter';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 
 interface Props {
@@ -102,6 +103,7 @@ const jsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <Analytics />
     
     <!-- SEO Primary -->
     <title>{title}</title>
